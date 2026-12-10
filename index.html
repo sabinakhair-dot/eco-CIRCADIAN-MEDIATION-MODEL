@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco-Circadian Mediation Model — Дарын Ғылыми Жобасы</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-card: #0f172a;
+    --bg-card-hover: #162038;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --emerald: #10b981;
+    --emerald-dark: #065f46;
+    --violet: #8b5cf6;
+    --violet-light: #c4b5fd;
+    --amber: #f59e0b;
+    --coral: #f43f5e;
+    --sky: #38bdf8;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 35%),
+      radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.15), transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08), transparent 40%);
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(7, 11, 20, 0.82);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--emerald), var(--violet));
+    box-shadow: 0 0 12px var(--violet);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: #fff;
+  }
+
+  .badge-daryn {
+    background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(139,92,246,0.25));
+    border: 1px solid rgba(139,92,246,0.45);
+    color: #e2e8f0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 56px;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #ffffff 30%, #c4b5fd 75%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 26px;
+    max-width: 650px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--emerald), #059669);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-secondary {
+    background: rgba(139, 92, 246, 0.16);
+    color: #ddd6fe;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+  }
+
+  .meta-card {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.75));
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .meta-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .meta-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--violet-light);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .meta-val {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .meta-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Section Headings */
+  .sec-header {
+    margin-bottom: 34px;
+  }
+
+  .sec-kicker {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--emerald);
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* Cards & Grids */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 960px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(139, 92, 246, 0.45);
+    transform: translateY(-3px);
+  }
+
+  .icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .ic-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .ic-sky { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .ic-coral { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+  .ic-emerald { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .ic-violet { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+
+  .card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .card p {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .stat-chip {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0;
+  }
+
+  /* Neuro-pathway Interactive SVG */
+  .pathway-wrap {
+    margin-top: 28px;
+    background: linear-gradient(145deg, #0f172a, #131c33);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+
+  .pathway-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 850px) {
+    .pathway-steps { grid-template-columns: 1fr; }
+  }
+
+  .p-step {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    position: relative;
+  }
+
+  .p-num {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  .p-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .p-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+
+  /* Interactive Model Explorer */
+  .model-levels {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .level-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: all 0.22s;
+  }
+
+  .level-card.active {
+    border-color: var(--violet);
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.14), rgba(15, 23, 42, 0.95));
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.18);
+  }
+
+  .level-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .level-badge {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.22);
+    color: #ddd6fe;
+  }
+
+  .level-details {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .level-card.active .level-details {
+    display: block;
+  }
+
+  /* Interactive Simulator */
+  .sim-box {
+    background: linear-gradient(155deg, #0e1629, #17153b);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 22px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .sim-box { grid-template-columns: 1fr; }
+  }
+
+  .slider-group {
+    margin-bottom: 18px;
+  }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .slider-val {
+    color: var(--amber);
+    font-weight: 800;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--violet);
+    cursor: pointer;
+    height: 6px;
+    border-radius: 6px;
+  }
+
+  .preset-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .preset-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.15);
+  }
+
+  .sim-results {
+    background: rgba(7, 11, 20, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .meter-row {
+    margin-bottom: 16px;
+  }
+
+  .meter-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+  }
+
+  .meter-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease, background 0.35s ease;
+  }
+
+  /* Charts */
+  .bar-chart {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bar-item-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .bar-bg {
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    height: 26px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #070b14;
+  }
+
+  .days-chart {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 6px;
+    align-items: end;
+    height: 170px;
+    padding-top: 20px;
+    margin-top: 12px;
+  }
+
+  .day-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .day-bar {
+    width: 100%;
+    border-radius: 6px 6px 2px 2px;
+    transition: transform 0.2s;
+    position: relative;
+  }
+
+  .day-bar:hover {
+    transform: scaleY(1.05);
+  }
+
+  .day-num {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Tracker Checklist */
+  .tracker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+  }
+
+  .check-item.checked {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #070b14;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--emerald);
+  }
+
+  .disclaimer-box {
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>ECO-CIRCADIAN MODEL</span>
+    </div>
+    <div class="nav-links">
+      <a href="#problem">Мәселе</a>
+      <a href="#model">Модель</a>
+      <a href="#simulator">Симулятор</a>
+      <a href="#results">Нәтижелер</a>
+      <a href="#practice">«ЭкоҰйқы» & 4Т</a>
+    </div>
+    <span class="badge-daryn">«Дарын» ғылыми жобасы • 2026</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill-tag">🧬 Хронобиология • Нейроэкология • Когниция</div>
+      <h1>ECO-CIRCADIAN MEDIATION MODEL: Экологиялық факторлардың циркадтық ырғақ арқылы ұйқы мен когницияға әсері</h1>
+      <p class="hero-desc">
+        Урбанистік ортадағы түнгі жасанды жарық (ALAN), акустикалық шу және PM2.5 аэрозоль бөлшектерінің биологиялық сағат (SCN), мелатонин секрециясы және оқушылардың когнитивті өнімділігіне әсерін біріктіретін интегративті ғылыми модель.
+      </p>
+      <div class="hero-actions">
+        <a href="#simulator" class="btn btn-primary">⚡ Интерактивті симуляторды ашу</a>
+        <a href="#model" class="btn btn-secondary">🧠 4 деңгейлі модельді көру</a>
+      </div>
+    </div>
+
+    <div class="meta-card">
+      <div class="meta-item">
+        <div class="meta-label">Бағыты және мекеме</div>
+        <div class="meta-val">Экология • «№96 мектеп-гимназиясы» КММ</div>
+        <div class="meta-sub">Астана қаласы әкімдігі</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Жоба авторы</div>
+        <div class="meta-val">Хайргельдина Сабина</div>
+        <div class="meta-sub">11-сынып оқушысы</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Жетекшісі</div>
+        <div class="meta-val">Жанузакова А.Б.</div>
+        <div class="meta-sub">Биология пәні мұғалімі</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Ғылыми жетекшісі</div>
+        <div class="meta-val">Зандыбай А.</div>
+        <div class="meta-sub">б.ғ.к., қауымдастырылған профессор, Л.Н. Гумилев атындағы ЕҰУ</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM & STRESSORS -->
+<section id="problem">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-kicker">01 • Мәселе және ғылыми негіздеме</div>
+      <h2>Үш урбанистік экологиялық стрессор және нейробиологиялық жол</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box ic-amber">💡</div>
+        <h3>ALAN — Түнгі жасанды жарық</h3>
+        <p>Экрандар мен көше шамдарының қысқа толқынды спектрі (~459 нм) көздің тор қабығындағы меланопсин сезімтал <strong>ipRGC</strong> жасушаларын қоздырып, мелатонин синтезін тежейді.</p>
+        <span class="stat-chip">Кешкі доза: 85–140 lux</span>
+      </div>
+
+      <div class="card">
+        <div class="icon-box ic-sky">🔊</div>
+        <h3>Акустикалық шу ластануы</h3>
+        <p>Көлік және тұрмыстық шу түнгі микрооянуларды жиілетіп, <strong>HPA-осі</strong> (гипоталамус–гипофиз–бүйрекүсті безі) арқылы кортизол стресс-реакциясын тудырады.</p>
+        <span class="stat-chip">Түнгі деңгей: 38–52 dB</span>
+      </div>
+
+      <div class="card">
+        <div class="icon-box ic-coral">🌫️</div>
+        <h3>PM2.5 — Ұсақ дисперсті бөлшектер</h3>
+        <p>Диаметрі ≤ 2,5 мкм аэрозоль бөлшектері жүйелік қабынуды, тотығу стрессін және нейроваскулярлық жүктемені күшейтіп, ұйқы сапасын төмендетеді.</p>
+        <span class="stat-chip">Ауа жүктемесі: ≤ 2,5 мкм</span>
+      </div>
+    </div>
+
+    <div class="pathway-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="font-size:1.15rem;">🧠 Биологиялық дабыл жолы (ipRGC → SCN → Эпифиз)</h3>
+        <span class="stat-chip" style="margin:0;">CDC нормасы (13–17 жас): 8–10 сағат (480–600 мин)</span>
+      </div>
+      <div class="pathway-steps">
+        <div class="p-step">
+          <div class="p-num">1-ҚАДАМ</div>
+          <div class="p-title">Түнгі жарық (ALAN)</div>
+          <div class="p-desc">~459 нм көк спектрлі жарық көзге түседі</div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">2-ҚАДАМ</div>
+          <div class="p-title">Тор қабық (ipRGC)</div>
+          <div class="p-desc">Меланопсин фоторецепторлары сигнал қабылдайды</div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">3-ҚАДАМ</div>
+          <div class="p-title">SCN (Гипоталамус)</div>
+          <div class="p-desc">«Негізгі биологиялық сағат» күндізгі режимге ауысады</div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">4-ҚАДАМ</div>
+          <div class="p-title">Эпифиз тежелуі</div>
+          <div class="p-desc">Ұйқы гормоны — мелатонин секрециясы төмендейді</div>
+        </div>
+        <div class="p-step">
+          <div class="p-num">5-ҚАДАМ</div>
+          <div class="p-title">Фазаның ығысуы</div>
+          <div class="p-desc">Ұйқыға кету кешігіп, таңғы сергектік азаяды</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div class="card">
+        <div class="sec-kicker">Зерттеу сұрағы</div>
+        <p style="color:#f1f5f9; font-weight:600;">Циркадтық ырғақтың десинхронизациясы мен ұйқы сапасының төмендеуі урбанистік факторлар мен когнитивті өнімділік арасындағы негізгі биологиялық медиатор болып табыла ма?</p>
+      </div>
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--violet-light);">Ғылыми гипотеза</div>
+        <p style="color:#f1f5f9; font-weight:600;">Қоршаған орта стрессорларының когницияға кері әсері мелатонин секрециясының төмендеуі, циркадтық фазаның кешігуі және ұйқы фрагментациясы арқылы жүзеге асады.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR MODEL -->
+<section id="model">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-kicker">02 • Ғылыми жаңалық</div>
+      <h2>Авторлық «Eco-Circadian Mediation Model» құрылымы</h2>
+      <p style="color:var(--muted); margin-top:6px;">Толық ғылыми түсіндірмені ашу үшін кез келген деңгейді басыңыз:</p>
+    </div>
+
+    <div class="model-levels">
+      <div class="level-card active" onclick="toggleLevel(this)">
+        <div class="level-top">
+          <div>
+            <span class="level-badge">1-ДЕҢГЕЙ</span>
+            <strong style="margin-left:10px; font-size:1.08rem;">Экологиялық стрессорлар (ALAN + Шу + PM2.5)</strong>
+          </div>
+          <span style="color:var(--muted); font-size:0.85rem;">Физикалық және химиялық әсерлер ▾</span>
+        </div>
+        <div class="level-details">
+          Бұрын бөлек зерттелген физикалық (түнгі жарық ALAN, акустикалық шу) және химиялық (PM2.5 аэрозоль бөлшектері) факторлар алғаш рет бірыңғай жүйелік экспозиция ретінде қарастырылады.
+        </div>
+      </div>
+
+      <div class="level-card" onclick="toggleLevel(this)">
+        <div class="level-top">
+          <div>
+            <span class="level-badge">2-ДЕҢГЕЙ</span>
+            <strong style="margin-left:10px; font-size:1.08rem;">Биологиялық медиаторлар (Екі негізгі арна)</strong>
+          </div>
+          <span style="color:var(--muted); font-size:0.85rem;">Хронобиология + Вегетативтік стресс ▾</span>
+        </div>
+        <div class="level-details">
+          <strong>1-арна (Жарық):</strong> ipRGC → SCN → мелатонин секрециясының тежелуі және циркадтық десинхронизация.<br>
+          <strong>2-арна (Шу / PM2.5):</strong> HPA-осі арқылы вегетативтік стресс, қабыну медиаторлары және нейроваскулярлық жүктеме.
+        </div>
+      </div>
+
+      <div class="level-card" onclick="toggleLevel(this)">
+        <div class="level-top">
+          <div>
+            <span class="level-badge">3-ДЕҢГЕЙ</span>
+            <strong style="margin-left:10px; font-size:1.08rem;">Ұйқы архитектурасы (NREM / REM / Фрагментация)</strong>
+          </div>
+          <span style="color:var(--muted); font-size:0.85rem;">Ұйқы фазаларының бұзылуы ▾</span>
+        </div>
+        <div class="level-details">
+          Ұйқыға кету латенттілігінің ұзаруы (45–60 мин дейін), терең баяу толқынды <strong>NREM (N3)</strong> ұйқысының қысқаруы, <strong>REM</strong> фазасының теңгерімсіздігі және түнгі микрооянулар (фрагментация).
+        </div>
+      </div>
+
+      <div class="level-card" onclick="toggleLevel(this)">
+        <div class="level-top">
+          <div>
+            <span class="level-badge">4-ДЕҢГЕЙ</span>
+            <strong style="margin-left:10px; font-size:1.08rem;">Когнитивті функциялар (Оқу өнімділігі)</strong>
+          </div>
+          <span style="color:var(--muted); font-size:0.85rem;">Тұрақты зейін • Жұмыс жады ▾</span>
+        </div>
+        <div class="level-details">
+          Күндізгі тұрақты зейіннің тұрақсыздығы, жұмыс жадының төмендеуі, ақпаратты өңдеу жылдамдығының баяулауы және атқарушы функциялардың әлсіреуі.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SIMULATOR -->
+<section id="simulator">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-kicker">03 • Интерактивті демонстрация</div>
+      <h2>Эко-Циркадтық әсер симуляторы</h2>
+      <p style="color:var(--muted); margin-top:6px;">Кешкі орта параметрлерін өзгертіп, биологиялық жауаптың қалай өзгеретінін бақылаңыз:</p>
+    </div>
+
+    <div class="sim-box">
+      <div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>💡 Кешкі жарық деңгейі (ALAN)</span>
+            <span class="slider-val" id="luxVal">110 lux</span>
+          </div>
+          <input type="range" id="luxRange" min="5" max="150" value="110" oninput="updateSim()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>🔊 Түнгі шу деңгейі</span>
+            <span class="slider-val" id="dbVal">45 dB</span>
+          </div>
+          <input type="range" id="dbRange" min="20" max="65" value="45" oninput="updateSim()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>🌫️ Ауадағы PM2.5 концентрациясы</span>
+            <span class="slider-val" id="pmVal">24 мкг/м³</span>
+          </div>
+          <input type="range" id="pmRange" min="4" max="50" value="24" oninput="updateSim()">
+        </div>
+
+        <div class="preset-btns">
+          <button class="preset-btn" onclick="setPreset(115, 46, 25)">📱 Экранды кеш (1–7 күн режимі)</button>
+          <button class="preset-btn" onclick="setPreset(8, 28, 7)">🌙 Экрансыз режим (8–14 күн)</button>
+        </div>
+      </div>
+
+      <div class="sim-results">
+        <h3 style="margin-bottom:16px; font-size:1.05rem;">Болжамды нейробиологиялық индекс:</h3>
+
+        <div class="meter-row">
+          <div class="meter-label">
+            <span>Мелатонин секрециясының сақталуы</span>
+            <strong id="melText">34%</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="melBar" style="width:34%; background:var(--amber);"></div>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-label">
+            <span>Ұйқыға кету кешігуі (латенттілік)</span>
+            <strong id="latText">~52 мин</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="latBar" style="width:78%; background:var(--coral);"></div>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-label">
+            <span>Таңғы когнитивті дайындық индексі</span>
+            <strong id="cogText">46%</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="cogBar" style="width:46%; background:var(--violet);"></div>
+          </div>
+        </div>
+
+        <p id="simSummary" style="font-size:0.86rem; color:var(--muted); margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          Жоғары жарық (ALAN) және шу SCN ырғағын ығыстырып, ұйқыға кету уақытын ұзартады.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-kicker">04 • Жеке кейс-бақылау деректері (n = 1, 14 күн)</div>
+      <h2>Бақылау нәтижелері және салыстырмалы динамика</h2>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--amber);">Ұйқы тапшылығы</div>
+        <h3 style="font-size:1.7rem;">380 vs 480 мин</h3>
+        <p>Орташа ұйқы 6 сағ 20 мин (CDC төменгі нормасынан −100 мин, яғни 20,8% уақыт айырмасы).</p>
+      </div>
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--coral);">Экранды кештер (1–7 күн)</div>
+        <h3 style="font-size:1.7rem;">45–60 мин</h3>
+        <p>Ұйқыға кету кешігуі (орташа 52 мин). Жарық: 85–140 lux, шу: 38–52 dB, PM2.5: 18–32 мкг/м³.</p>
+      </div>
+      <div class="card">
+        <div class="sec-kicker" style="color:var(--emerald);">Экрансыз режим (8–14 күн)</div>
+        <h3 style="font-size:1.7rem;">10–20 мин</h3>
+        <p>Ұйқыдан 60 мин бұрын экранды өшіргендегі орташа латенттілік — 15 мин (жарық 5–12 lux).</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>А. Ұйқы ұзақтығын салыстыру (0–600 мин шкаласы)</h3>
+        <p style="margin-bottom:14px;">CDC ұсынған диапазон: 480–600 минут (8–10 сағат).</p>
+        <div class="bar-chart">
+          <div>
+            <div class="bar-item-head">
+              <span>Бақыланған орташа ұйқы (n=1)</span>
+              <span style="color:var(--amber);">380 мин (6 сағ 20 мин)</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width:63.3%; background:linear-gradient(90deg, #f59e0b, #fbbf24);">380 мин</div>
+            </div>
+          </div>
+          <div>
+            <div class="bar-item-head">
+              <span>CDC төменгі нормасы</span>
+              <span style="color:var(--emerald);">480 мин (8 сағ 00 мин)</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width:80%; background:linear-gradient(90deg, #10b981, #34d399);">480 мин</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>В. 14 күндік ұйқыға кету уақытының динамикасы (мин)</h3>
+        <p>1–7 күн: экран қолданылды (қызғылт сары) | 8–14 күн: 60 мин бұрын экрансыз (жасыл)</p>
+        <div class="days-chart" id="daysChart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE & 4T -->
+<section id="practice">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-kicker">05 • Практикалық өнім және қорытынды</div>
+      <h2>«ЭкоҰйқы» бақылау картасы және «4Т» гигиеналық алгоритмі</h2>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:26px;">
+      <div class="card">
+        <div class="icon-box ic-violet">⏰</div>
+        <h3>1. ТҰРАҚТЫЛЫҚ</h3>
+        <p>Ұйқы мен ояну уақытын күн сайын бірқалыпты ұстау (әлеуметтік джетлагты азайту).</p>
+      </div>
+      <div class="card">
+        <div class="icon-box ic-amber">🌑</div>
+        <h3>2. ТҮНЕРТУ</h3>
+        <p>Ұйықтардан 60 мин бұрын экрандарды тоқтату және бөлме жарығын бәсеңдету (&lt;15 lux).</p>
+      </div>
+      <div class="card">
+        <div class="icon-box ic-sky">🤫</div>
+        <h3>3. ТЫНЫШТЫҚ</h3>
+        <p>Түнгі шу көздерін оқшаулау және акустикалық жайлылықты сақтау (&lt;35 dB).</p>
+      </div>
+      <div class="card">
+        <div class="icon-box ic-emerald">🌿</div>
+        <h3>4. ТАЗА АУА</h3>
+        <p>Сыртқы PM2.5 / AQI мониторингін ескере отырып, бөлмені уақтылы желдету.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3>📋 «ЭкоҰйқы» интерактивті өзіндік бақылау картасы</h3>
+          <span class="stat-chip" id="checkScore" style="margin:0;">0 / 5 орындалды</span>
+        </div>
+        <div class="tracker-list">
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>1. Ұйқы ұзақтығы (480+ мин) және жату/ояну уақыты сақталды</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>2. Ұйқыға дейінгі соңғы 60 минут экрансыз өтті</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>3. Бөлменің жарық деңгейі төмендетілді (&lt;15 lux)</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>4. Түнгі акустикалық тыныштық қамтамасыз етілді (&lt;35 dB)</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="check-box">✓</div>
+            <span>5. Ауа сапасы (PM2.5 / AQI) тексеріліп, бөлме желдетілді</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="disclaimer-box">
+          <h3 style="color:#fbbf24; margin-bottom:8px;">⚠️ Ғылыми шектеулер мен адалдық ескертпесі</h3>
+          <p style="font-size:0.92rem; color:#e2e8f0;">
+            Модель концептуалды сипатқа ие: <strong>20,8%</strong> ұйқы уақытының тапшылығы когнитивті қабілеттің дәл <strong>20,8%</strong> төмендеуін білдірмейді. Жеке кейс-бақылау (<em>n = 1</em>) бүкіл популяцияға жалпыланбайды және медициналық диагностиканы алмастырмайды.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="sec-kicker">Келесі зерттеу кезеңі</div>
+          <h3>🔬 14 күндік AB/BA кроссовер-зерттеу (20–30 жасөспірім)</h3>
+          <p>Келесі кезеңде люксметр, шу өлшегіш, PM2.5 сенсорлары және стандартталған таңғы когнитивті тесттер арқылы бақыланатын топтық эксперимент жүргізу жоспарлануда.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <strong>Eco-Circadian Mediation Model</strong> • Хайргельдина Сабина (11-сынып) • Астана қаласы әкімдігінің «№96 мектеп-гимназиясы» КММ • 2026
+  </div>
+</footer>
+
+<script>
+  // Toggle model levels
+  function toggleLevel(el) {
+    document.querySelectorAll('.level-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Simulator logic
+  function updateSim() {
+    const lux = parseInt(document.getElementById('luxRange').value, 10);
+    const db = parseInt(document.getElementById('dbRange').value, 10);
+    const pm = parseInt(document.getElementById('pmRange').value, 10);
+
+    document.getElementById('luxVal').textContent = lux + ' lux';
+    document.getElementById('dbVal').textContent = db + ' dB';
+    document.getElementById('pmVal').textContent = pm + ' мкг/м³';
+
+    const luxNorm = (lux - 5) / 145;
+    const dbNorm = (db - 20) / 45;
+    const pmNorm = (pm - 4) / 46;
+
+    const melatonin = Math.max(12, Math.round(96 - luxNorm * 78 - dbNorm * 8));
+    const latency = Math.round(10 + luxNorm * 44 + dbNorm * 14 + pmNorm * 6);
+    const cognition = Math.max(25, Math.round(95 - (luxNorm * 35 + dbNorm * 22 + pmNorm * 18)));
+
+    document.getElementById('melText').textContent = melatonin + '%';
+    const melBar = document.getElementById('melBar');
+    melBar.style.width = melatonin + '%';
+    melBar.style.background = melatonin > 70 ? '#10b981' : (melatonin > 40 ? '#f59e0b' : '#f43f5e');
+
+    document.getElementById('latText').textContent = '~' + latency + ' мин';
+    const latPct = Math.min(100, Math.round((latency / 75) * 100));
+    const latBar = document.getElementById('latBar');
+    latBar.style.width = latPct + '%';
+    latBar.style.background = latency <= 20 ? '#10b981' : (latency <= 40 ? '#f59e0b' : '#f43f5e');
+
+    document.getElementById('cogText').textContent = cognition + '%';
+    const cogBar = document.getElementById('cogBar');
+    cogBar.style.width = cognition + '%';
+    cogBar.style.background = cognition > 75 ? '#10b981' : (cognition > 50 ? '#8b5cf6' : '#f43f5e');
+
+    const summary = document.getElementById('simSummary');
+    if (lux <= 15 && db <= 35 && pm <= 12) {
+      summary.textContent = '✅ Оңтайлы «4Т» режимі: мелатонин секрециясы қалыпты, ұйқыға кету жылдам (10–20 мин), таңғы зейін жоғары.';
+    } else {
+      summary.textContent = '⚠️ Урбанистік жүктеме жоғары: ALAN мелатонинді тежейді, ал шу мен PM2.5 ұйқы архитектурасын бұзады.';
+    }
+  }
+
+  function setPreset(lux, db, pm) {
+    document.getElementById('luxRange').value = lux;
+    document.getElementById('dbRange').value = db;
+    document.getElementById('pmRange').value = pm;
+    updateSim();
+  }
+
+  // 14-day chart
+  const dayValues = [55, 48, 60, 50, 52, 46, 53, 18, 15, 12, 16, 14, 15, 12];
+  const daysChart = document.getElementById('daysChart');
+  dayValues.forEach((val, idx) => {
+    const col = document.createElement('div');
+    col.className = 'day-col';
+    const bar = document.createElement('div');
+    bar.className = 'day-bar';
+    bar.style.height = Math.round((val / 65) * 130) + 'px';
+    bar.style.background = idx < 7
+      ? 'linear-gradient(180deg, #fbbf24, #f59e0b)'
+      : 'linear-gradient(180deg, #34d399, #10b981)';
+    bar.title = `${idx + 1}-күн: ${val} мин`;
+
+    const lbl = document.createElement('span');
+    lbl.className = 'day-num';
+    lbl.textContent = idx + 1;
+
+    col.appendChild(bar);
+    col.appendChild(lbl);
+    daysChart.appendChild(col);
+  });
+
+  // Checklist
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const count = document.querySelectorAll('.check-item.checked').length;
+    document.getElementById('checkScore').textContent = `${count} / 5 орындалды`;
+  }
+
+  updateSim();
+</script>
+</body>
+</html>
