@@ -1,3 +1,8 @@
+Супер, объединяю всё в один цельный index.html: сохраняю весь твой исходный проект (Eco-Circadian Mediation Model, 4 уровня модели, интерактивный симулятор, 14-дневный график, 4Т и чек-лист «ЭкоҰйқы») и добавляю:
+ * Интерактивную нейробиологическую схему по картинке (сплошные стрелки Photic input: Eye → RGC → RHT → SCN, IGL / GHT, Pineal Gland, RN и пунктирные Non-Photic input — при наведении мышки или клике подсвечиваются и показывают пояснение);
+ * Графику стрессоров урбанистической среды — включая масштаб PM2.5 против человеческого волоса и визуализацию лёгких человека, через которые частицы и стресс урбанистической среды влияют на когнитивные способности;
+ * Переключатель языков (ҚАЗ / РУС / ENG) для новых разделов и элементов управления.
+Ниже полный готовый код — просто замени им содержимое index.html на GitHub и нажми Commit changes:
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -50,7 +55,7 @@
     top: 0;
     z-index: 100;
     backdrop-filter: blur(14px);
-    background: rgba(7, 11, 20, 0.82);
+    background: rgba(7, 11, 20, 0.85);
     border-bottom: 1px solid var(--border);
   }
 
@@ -61,7 +66,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
   }
 
@@ -70,7 +75,7 @@
     align-items: center;
     gap: 10px;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     letter-spacing: -0.02em;
   }
 
@@ -84,19 +89,51 @@
 
   .nav-links {
     display: flex;
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
   }
 
   .nav-links a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 500;
     transition: color 0.2s;
   }
 
   .nav-links a:hover {
+    color: #fff;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .lang-btn.active {
+    background: linear-gradient(135deg, var(--violet), var(--emerald));
     color: #fff;
   }
 
@@ -106,7 +143,7 @@
     color: #e2e8f0;
     padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
   }
 
@@ -297,12 +334,66 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 24px;
-    transition: border-color 0.2s, transform 0.2s;
+    transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
   }
 
   .card:hover {
-    border-color: rgba(139, 92, 246, 0.45);
-    transform: translateY(-3px);
+    border-color: rgba(139, 92, 246, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Hover-rich Stressor Cards */
+  .stressor-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stressor-svg {
+    width: 100%;
+    height: 112px;
+    border-radius: 12px;
+    background: rgba(7, 11, 20, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .stressor-hover-tip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.12);
+    border-left: 3px solid var(--violet);
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    opacity: 0.85;
+    transition: opacity 0.2s, transform 0.2s, background 0.2s;
+  }
+
+  .stressor-card:hover .stressor-hover-tip {
+    opacity: 1;
+    transform: translateX(3px);
+    background: rgba(16, 185, 129, 0.14);
+    border-left-color: var(--emerald);
+  }
+
+  .pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s ease;
+  }
+
+  .stressor-card:hover .pulse-ring {
+    transform: scale(1.16);
+  }
+
+  .drift-dot {
+    transition: transform 0.45s ease;
+  }
+
+  .stressor-card:hover .drift-dot {
+    transform: translate(6px, -4px);
   }
 
   .icon-box {
@@ -345,13 +436,59 @@
     color: #e2e8f0;
   }
 
-  /* Neuro-pathway Interactive SVG */
+  /* Neuro-pathway & Interactive Diagram */
   .pathway-wrap {
     margin-top: 28px;
     background: linear-gradient(145deg, #0f172a, #131c33);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 26px;
+  }
+
+  .diagram-panel {
+    margin-top: 16px;
+    background: rgba(7, 11, 20, 0.72);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .neuro-svg {
+    width: 100%;
+    height: auto;
+    max-height: 310px;
+    display: block;
+  }
+
+  .node-group {
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+  }
+
+  .node-group:hover {
+    filter: brightness(1.22);
+  }
+
+  .node-group rect,
+  .node-group ellipse,
+  .node-group circle {
+    transition: stroke-width 0.2s, stroke 0.2s;
+  }
+
+  .node-group:hover rect,
+  .node-group:hover ellipse,
+  .node-group:hover circle {
+    stroke-width: 2.8;
+  }
+
+  .node-inspector {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    font-size: 0.92rem;
+    color: #e2e8f0;
   }
 
   .pathway-steps {
@@ -371,6 +508,13 @@
     border-radius: 14px;
     padding: 14px;
     position: relative;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+
+  .p-step:hover {
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.08);
+    transform: translateY(-3px);
   }
 
   .p-num {
@@ -391,6 +535,58 @@
     color: var(--muted);
   }
 
+  /* PM2.5 + Hair + Lungs + Urban Cognition Panel */
+  .pm-urban-panel {
+    margin-top: 24px;
+    background: linear-gradient(155deg, #0d1526, #141c32);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+
+  .pm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 20px;
+    margin-top: 18px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 960px) {
+    .pm-grid { grid-template-columns: 1fr; }
+  }
+
+  .vis-box {
+    background: rgba(7, 11, 20, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .vis-box:hover {
+    border-color: var(--sky);
+    transform: translateY(-3px);
+  }
+
+  .vis-svg {
+    width: 100%;
+    height: 155px;
+    display: block;
+    margin: 8px 0;
+  }
+
+  .lung-particle {
+    transition: transform 0.4s ease;
+  }
+
+  .vis-box:hover .lung-particle {
+    transform: translate(10px, 8px);
+  }
+
   /* Interactive Model Explorer */
   .model-levels {
     display: flex;
@@ -405,6 +601,10 @@
     padding: 20px 24px;
     cursor: pointer;
     transition: all 0.22s;
+  }
+
+  .level-card:hover {
+    border-color: rgba(139, 92, 246, 0.45);
   }
 
   .level-card.active {
@@ -680,13 +880,20 @@
       <span>ECO-CIRCADIAN MODEL</span>
     </div>
     <div class="nav-links">
-      <a href="#problem">Мәселе</a>
-      <a href="#model">Модель</a>
-      <a href="#simulator">Симулятор</a>
-      <a href="#results">Нәтижелер</a>
-      <a href="#practice">«ЭкоҰйқы» & 4Т</a>
+      <a href="#problem" data-i18n="nav_problem">Мәселе</a>
+      <a href="#model" data-i18n="nav_model">Модель</a>
+      <a href="#simulator" data-i18n="nav_sim">Симулятор</a>
+      <a href="#results" data-i18n="nav_res">Нәтижелер</a>
+      <a href="#practice" data-i18n="nav_prac">«ЭкоҰйқы» & 4Т</a>
     </div>
-    <span class="badge-daryn">«Дарын» ғылыми жобасы • 2026</span>
+    <div class="nav-right">
+      <div class="lang-switch" aria-label="Language switcher">
+        <button class="lang-btn active" onclick="setLang('kk', this)">ҚАЗ</button>
+        <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
+        <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+      </div>
+      <span class="badge-daryn" data-i18n="badge">«Дарын» ғылыми жобасы • 2026</span>
+    </div>
   </div>
 </nav>
 
@@ -734,38 +941,170 @@
 <section id="problem">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-kicker">01 • Мәселе және ғылыми негіздеме</div>
-      <h2>Үш урбанистік экологиялық стрессор және нейробиологиялық жол</h2>
+      <div class="sec-kicker" data-i18n="prob_kicker">01 • Мәселе және ғылыми негіздеме</div>
+      <h2 data-i18n="prob_title">Урбанистік орта стрессорлары және нейробиологиялық жол</h2>
+      <p style="color:var(--muted); margin-top:6px;" data-i18n="prob_sub">
+        Курсорды (немесе саусақты) карточкаларға және схема элементтеріне апарыңыз — урбанистік факторлардың әсері жан-жақты ашылады.
+      </p>
     </div>
 
     <div class="grid-3">
-      <div class="card">
+      <div class="card stressor-card">
+        <svg class="stressor-svg" viewBox="0 0 320 112" aria-hidden="true">
+          <circle class="pulse-ring" cx="62" cy="56" r="24" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2"/>
+          <circle cx="62" cy="56" r="11" fill="#fbbf24"/>
+          <path d="M98 36 Q145 24 195 44 T300 42" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M98 68 Q150 82 205 56 T300 72" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="102" y="102" fill="#cbd5e1" font-size="11" font-weight="700">ALAN (~459 нм) → ipRGC → SCN</text>
+        </svg>
         <div class="icon-box ic-amber">💡</div>
         <h3>ALAN — Түнгі жасанды жарық</h3>
         <p>Экрандар мен көше шамдарының қысқа толқынды спектрі (~459 нм) көздің тор қабығындағы меланопсин сезімтал <strong>ipRGC</strong> жасушаларын қоздырып, мелатонин синтезін тежейді.</p>
         <span class="stat-chip">Кешкі доза: 85–140 lux</span>
+        <div class="stressor-hover-tip" data-i18n="tip_alan">
+          🖱️ Урбанистік әсер: түнгі жарық циркадтық фазаны кешіктіріп, ұйқыға кетуді созады және ертеңгі зейін тұрақтылығын төмендетеді.
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card stressor-card">
+        <svg class="stressor-svg" viewBox="0 0 320 112" aria-hidden="true">
+          <circle class="pulse-ring" cx="64" cy="56" r="16" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M92 34 A28 28 0 0 1 92 78" fill="none" stroke="#7dd3fc" stroke-width="2.2"/>
+          <path d="M106 24 A42 42 0 0 1 106 88" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+          <path d="M120 14 A56 56 0 0 1 120 98" fill="none" stroke="#818cf8" stroke-width="2"/>
+          <path d="M168 58 L194 58 L206 34 L220 82 L234 46 L248 58 L302 58" fill="none" stroke="#f43f5e" stroke-width="2.2"/>
+          <text x="168" y="102" fill="#cbd5e1" font-size="11" font-weight="700">Non-photic → HPA → Кортизол</text>
+        </svg>
         <div class="icon-box ic-sky">🔊</div>
         <h3>Акустикалық шу ластануы</h3>
         <p>Көлік және тұрмыстық шу түнгі микрооянуларды жиілетіп, <strong>HPA-осі</strong> (гипоталамус–гипофиз–бүйрекүсті безі) арқылы кортизол стресс-реакциясын тудырады.</p>
         <span class="stat-chip">Түнгі деңгей: 38–52 dB</span>
+        <div class="stressor-hover-tip" data-i18n="tip_noise">
+          🖱️ Урбанистік әсер: қала шуы — несветовой стресс-сигнал; ол терең ұйқы фазаларын бөліп, жұмыс жады мен ақпарат өңдеуді әлсіретеді.
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card stressor-card">
+        <svg class="stressor-svg" viewBox="0 0 320 112" aria-hidden="true">
+          <line x1="20" y1="54" x2="155" y2="54" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" opacity="0.75"/>
+          <text x="22" y="80" fill="#94a3b8" font-size="10">Шаш (~70 мкм)</text>
+          <circle class="drift-dot" cx="195" cy="40" r="4" fill="#f43f5e"/>
+          <circle class="drift-dot" cx="222" cy="64" r="3.5" fill="#fbbf24"/>
+          <circle class="drift-dot" cx="252" cy="46" r="4.5" fill="#f43f5e"/>
+          <circle class="drift-dot" cx="282" cy="68" r="3.5" fill="#38bdf8"/>
+          <text x="182" y="96" fill="#fda4af" font-size="11" font-weight="700">PM2.5 (≤ 2,5 мкм)</text>
+        </svg>
         <div class="icon-box ic-coral">🌫️</div>
         <h3>PM2.5 — Ұсақ дисперсті бөлшектер</h3>
-        <p>Диаметрі ≤ 2,5 мкм аэрозоль бөлшектері жүйелік қабынуды, тотығу стрессін және нейроваскулярлық жүктемені күшейтіп, ұйқы сапасын төмендетеді.</p>
+        <p>Диаметрі ≤ 2,5 мкм аэрозоль бөлшектері адам шашынан ондаған есе жіңішке, тыныс жолдары мен өкпеге терең өтіп, қабыну мен нейроваскулярлық жүктемені күшейтеді.</p>
         <span class="stat-chip">Ауа жүктемесі: ≤ 2,5 мкм</span>
+        <div class="stressor-hover-tip" data-i18n="tip_pm">
+          🖱️ Урбанистік әсер: PM2.5 өкпе арқылы жүйелік қабыну тудырып, миға оттегі мен нейроресурстардың жеткізілуін тежеп, когнитивті функцияларға әсер етеді.
+        </div>
       </div>
     </div>
 
+    <!-- Interactive Neurobiological Pathway Diagram based on attached reference -->
     <div class="pathway-wrap">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h3 style="font-size:1.15rem;">🧠 Биологиялық дабыл жолы (ipRGC → SCN → Эпифиз)</h3>
+        <h3 style="font-size:1.15rem;" data-i18n="diag_title">🧠 Нейробиологиялық дабыл жолы: жарық (Photic) және несветовой (Non-Photic) ықпал</h3>
         <span class="stat-chip" style="margin:0;">CDC нормасы (13–17 жас): 8–10 сағат (480–600 мин)</span>
       </div>
+
+      <div class="diagram-panel">
+        <svg class="neuro-svg" viewBox="0 0 860 285" role="img" aria-label="Photic and Non-Photic input diagram to SCN and Pineal Gland">
+          <defs>
+            <marker id="arrowSolid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+            <marker id="arrowDash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+
+          <!-- Legend -->
+          <line x1="24" y1="26" x2="74" y2="26" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrowSolid)"/>
+          <text x="84" y="30" fill="#fde68a" font-size="12" font-weight="700">Photic input (Жарық / ALAN)</text>
+
+          <line x1="255" y1="26" x2="305" y2="26" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowDash)"/>
+          <text x="315" y="30" fill="#7dd3fc" font-size="12" font-weight="700">Non-Photic input (Акустикалық шу / Стресс)</text>
+
+          <!-- Light source -->
+          <g class="node-group" onclick="inspectNode('light')" onmouseenter="inspectNode('light')">
+            <circle cx="72" cy="142" r="30" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2"/>
+            <text x="72" y="139" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="800">LIGHT</text>
+            <text x="72" y="154" text-anchor="middle" fill="#fde68a" font-size="10">ALAN / Күн</text>
+          </g>
+
+          <!-- Eye & RGC -->
+          <g class="node-group" onclick="inspectNode('eye')" onmouseenter="inspectNode('eye')">
+            <ellipse cx="195" cy="142" rx="42" ry="28" fill="rgba(16,185,129,0.14)" stroke="#34d399" stroke-width="2"/>
+            <circle cx="182" cy="142" r="10" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+            <text x="195" y="186" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">Eye (Көз)</text>
+            <rect x="172" y="196" width="46" height="22" rx="6" fill="#1e293b" stroke="#94a3b8"/>
+            <text x="195" y="211" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">RGC</text>
+          </g>
+
+          <!-- RHT -->
+          <g class="node-group" onclick="inspectNode('rht')" onmouseenter="inspectNode('rht')">
+            <rect x="285" y="128" width="64" height="28" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+            <text x="317" y="146" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">RHT</text>
+          </g>
+
+          <!-- Brain contour -->
+          <path d="M 390 120 C 385 65, 470 42, 575 48 C 690 54, 795 92, 815 152 C 826 186, 795 224, 755 228 L 732 254 C 705 256, 682 242, 672 224 L 460 224 C 425 224, 395 175, 390 120 Z"
+                fill="rgba(244,63,94,0.08)" stroke="#fb7185" stroke-width="2.2"/>
+          <text x="645" y="74" fill="#fda4af" font-size="13" font-weight="800">Brain (Ми)</text>
+
+          <!-- IGL & GHT -->
+          <g class="node-group" onclick="inspectNode('igl')" onmouseenter="inspectNode('igl')">
+            <ellipse cx="565" cy="96" rx="42" ry="20" fill="rgba(139,92,246,0.22)" stroke="#c4b5fd" stroke-width="1.8"/>
+            <text x="565" y="100" text-anchor="middle" fill="#f3e8ff" font-size="12" font-weight="800">IGL</text>
+            <rect x="538" y="123" width="54" height="22" rx="6" fill="#1e293b" stroke="#94a3b8"/>
+            <text x="565" y="138" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">GHT</text>
+          </g>
+
+          <!-- SCN -->
+          <g class="node-group" onclick="inspectNode('scn')" onmouseenter="inspectNode('scn')">
+            <ellipse cx="565" cy="178" rx="46" ry="22" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="2.2"/>
+            <text x="565" y="182" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="800">SCN</text>
+          </g>
+
+          <!-- Pineal Gland -->
+          <g class="node-group" onclick="inspectNode('pineal')" onmouseenter="inspectNode('pineal')">
+            <circle cx="695" cy="154" r="24" fill="rgba(245,158,11,0.24)" stroke="#fbbf24" stroke-width="2"/>
+            <text x="695" y="151" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="800">Pineal</text>
+            <text x="695" y="164" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">Gland</text>
+          </g>
+
+          <!-- RN -->
+          <g class="node-group" onclick="inspectNode('rn')" onmouseenter="inspectNode('rn')">
+            <ellipse cx="645" cy="222" rx="38" ry="18" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="645" y="226" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="800">RN</text>
+          </g>
+
+          <!-- Arrows -->
+          <line x1="102" y1="142" x2="150" y2="142" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrowSolid)"/>
+          <line x1="237" y1="142" x2="282" y2="142" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrowSolid)"/>
+          <path d="M 349 138 Q 445 96 520 96" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrowSolid)"/>
+          <line x1="349" y1="148" x2="516" y2="174" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrowSolid)"/>
+          <line x1="565" y1="145" x2="565" y2="154" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arrowSolid)"/>
+          <path d="M 611 174 L 669 158" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrowSolid)"/>
+          <path d="M 596 192 L 622 208" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowSolid)"/>
+
+          <!-- Non-photic dashed arrows -->
+          <path d="M 672 146 Q 630 112 608 104" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+          <path d="M 674 164 Q 642 184 612 184" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+          <path d="M 645 204 Q 625 194 606 188" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+          <path d="M 465 245 Q 545 245 608 228" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+          <text x="415" y="264" fill="#7dd3fc" font-size="11" font-weight="700">Non-photic feedback (шу / қозғалыс / стресс)</text>
+        </svg>
+
+        <div class="node-inspector" id="nodeInspector">
+          <strong>SCN (Супрахиазмалық ядро):</strong> Гипоталамустағы «негізгі биологиялық сағат». Көзден (RGC → RHT) келетін жарық сигналдарын және IGL/GHT/RN арқылы келетін несветовой ықпалдарды үйлестіріп, эпифиздің (Pineal Gland) мелатонин бөлу ырғағын реттейді.
+        </div>
+      </div>
+
       <div class="pathway-steps">
         <div class="p-step">
           <div class="p-num">1-ҚАДАМ</div>
@@ -791,6 +1130,89 @@
           <div class="p-num">5-ҚАДАМ</div>
           <div class="p-title">Фазаның ығысуы</div>
           <div class="p-desc">Ұйқыға кету кешігіп, таңғы сергектік азаяды</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PM2.5 vs Hair, Human Lungs & Urban Cognitive Impact -->
+    <div class="pm-urban-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div class="sec-kicker" style="color:var(--sky);">Урбанистік жүйе және PM2.5 аэрозоль механизмі</div>
+          <h3 style="font-size:1.2rem;">Шаш талымен масштаб салыстыру, өкпеге ену және когнитивті қабілеттерге әсер</h3>
+        </div>
+        <span class="stat-chip" style="margin:0;">≤ 2,5 мкм • Альвеолалық өту</span>
+      </div>
+
+      <div class="pm-grid">
+        <!-- 1. Hair vs PM2.5 -->
+        <div class="vis-box">
+          <div>
+            <strong style="color:#fde68a;">1. Адам шашы мен PM2.5 масштабы</strong>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+              Орташа шаш талы (~50–70 мкм) PM2.5 бөлшегінен (≤ 2,5 мкм) шамамен <strong>20–28 есе қалың</strong>.
+            </p>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 280 155">
+            <!-- Thick human hair -->
+            <rect x="20" y="34" width="240" height="24" rx="12" fill="rgba(245,158,11,0.22)" stroke="#fbbf24" stroke-width="2"/>
+            <line x1="36" y1="42" x2="244" y2="42" stroke="#fde68a" stroke-width="1" opacity="0.5"/>
+            <line x1="36" y1="50" x2="244" y2="50" stroke="#fde68a" stroke-width="1" opacity="0.5"/>
+            <text x="140" y="24" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">Адам шашы (~70 мкм)</text>
+
+            <!-- Tiny PM2.5 -->
+            <circle class="lung-particle" cx="85" cy="104" r="5" fill="#f43f5e"/>
+            <circle class="lung-particle" cx="140" cy="104" r="4.5" fill="#fb7185"/>
+            <circle class="lung-particle" cx="195" cy="104" r="5" fill="#f43f5e"/>
+            <text x="140" y="132" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="800">PM2.5 бөлшектері (≤ 2,5 мкм)</text>
+          </svg>
+        </div>
+
+        <!-- 2. Human Lungs -->
+        <div class="vis-box">
+          <div>
+            <strong style="color:#7dd3fc;">2. Адам өкпесіне ену (Лёгкие)</strong>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+              Майда бөлшектер трахея мен бронхтар арқылы өкпе альвеолаларына жетіп, жергілікті және жүйелік қабыну тудырады.
+            </p>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 280 155">
+            <!-- Trachea -->
+            <rect x="132" y="12" width="16" height="42" rx="5" fill="#1e293b" stroke="#7dd3fc" stroke-width="2"/>
+            <!-- Left & Right Lung -->
+            <path d="M 132 54 C 95 54, 62 78, 58 118 C 56 134, 78 142, 108 136 C 122 133, 130 116, 132 95 Z"
+                  fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M 148 54 C 185 54, 218 78, 222 118 C 224 134, 202 142, 172 136 C 158 133, 150 116, 148 95 Z"
+                  fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/>
+            <!-- Bronchi -->
+            <path d="M 140 50 L 96 94 M 140 50 L 184 94" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- PM2.5 particles inside lungs -->
+            <circle class="lung-particle" cx="92" cy="104" r="4" fill="#f43f5e"/>
+            <circle class="lung-particle" cx="106" cy="118" r="3.5" fill="#fbbf24"/>
+            <circle class="lung-particle" cx="182" cy="102" r="4" fill="#f43f5e"/>
+            <circle class="lung-particle" cx="196" cy="116" r="3.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+
+        <!-- 3. Urban System -> Cognition -->
+        <div class="vis-box">
+          <div>
+            <strong style="color:#c4b5fd;">3. Урбанистік жүйе → Когниция</strong>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+              Қала стрессорлары (ALAN + шу + PM2.5) циркадтық ырғақ пен ұйқы сапасын әлсіретіп, зейін мен жадыға жүктеме түсіреді:
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.84rem;">
+            <div style="padding:7px 10px; border-radius:8px; background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3);">
+              🏙️ <strong>Урбанистік стресс</strong> (жарық, шу, PM2.5)
+            </div>
+            <div style="padding:7px 10px; border-radius:8px; background:rgba(139,92,246,0.14); border:1px solid rgba(139,92,246,0.35);">
+              ⏱️ <strong>Циркадтық ығысу &amp; ұйқы фрагментациясы</strong>
+            </div>
+            <div style="padding:7px 10px; border-radius:8px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35);">
+              🧠 <strong>Когнитивті өнімділік:</strong> зейін, жұмыс жады, оқу жылдамдығы
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1109,6 +1531,87 @@
     el.classList.add('active');
   }
 
+  // Node inspector for photic / non-photic pathway diagram
+  const nodeNotes = {
+    kk: {
+      light: '<strong>LIGHT (ALAN / Күн):</strong> Жарық ағыны (Photic input) көзге түсіп, циркадтық ырғақтың негізгі синхронизаторы ретінде әрекет етеді; түнгі ALAN ырғақты кешіктіреді.',
+      eye: '<strong>Eye &amp; RGC:</strong> Көздің тор қабығындағы меланопсин сезімтал ганглиоздық жасушалар (ipRGC / RGC) жарық сигналын қабылдап, жүйке импульсіне айналдырады.',
+      rht: '<strong>RHT (Ретиногипоталамикалық тракт):</strong> Көздің тор қабығынан тікелей гипоталамустағы SCN мен IGL құрылымдарына жарық сигналын жеткізетін жол.',
+      igl: '<strong>IGL &amp; GHT:</strong> Таламустың геникулярлық аймағы (IGL) және геникуло-гипоталамикалық тракт (GHT) — жарық және несветовой сигналдарды үйлестіретін буын.',
+      scn: '<strong>SCN (Супрахиазмалық ядро):</strong> Гипоталамустағы «негізгі биологиялық сағат». Көзден (RGC → RHT) келетін жарық сигналдарын және IGL/GHT/RN арқылы келетін несветовой ықпалдарды үйлестіріп, эпифиздің мелатонин бөлу ырғағын реттейді.',
+      pineal: '<strong>Pineal Gland (Эпифиз):</strong> Қараңғы уақытта мелатонин бөлетін без; SCN сигналы мен түнгі жарық (ALAN) оның белсенділігіне тікелей әсер етеді.',
+      rn: '<strong>RN (Ядролық / ретикулярлық байланыс):</strong> Несветовой (non-photic) кері байланыс арналарына қатысып, ояу болу, шу/стресс және циркадтық фазамен байланысады.'
+    },
+    ru: {
+      light: '<strong>LIGHT (ALAN / Свет):</strong> Световой поток (Photic input) попадает в глаз и служит главным синхронизатором циркадного ритма; ночной ALAN сдвигает фазу.',
+      eye: '<strong>Eye &amp; RGC:</strong> Меланопсин-чувствительные ганглиозные клетки сетчатки (RGC / ipRGC) считывают свет и передают сигнал в мозг.',
+      rht: '<strong>RHT (Ретиногипоталамический тракт):</strong> Прямой путь передачи светового сигнала от сетчатки к SCN и IGL.',
+      igl: '<strong>IGL &amp; GHT:</strong> Межгеникулярный листок (IGL) и тракт GHT связывают световые и несветовые сигналы с биологическими часами.',
+      scn: '<strong>SCN (Супрахиазматическое ядро):</strong> Главные биологические часы гипоталамуса; согласуют световой путь (RGC → RHT) и несветовые влияния (пунктир) и управляют эпифизом.',
+      pineal: '<strong>Pineal Gland (Эпифиз):</strong> Железа, вырабатывающая мелатонин в темноте; подавляется при вечернем световом воздействии.',
+      rn: '<strong>RN:</strong> Участвует в несветовых (non-photic) связях, связанных с уровнем активации, шумовым стрессом и циркадной регуляцией.'
+    },
+    en: {
+      light: '<strong>LIGHT (ALAN / Daylight):</strong> Photic input enters the eye as a primary circadian zeitgeber; evening ALAN delays circadian phase.',
+      eye: '<strong>Eye &amp; RGC:</strong> Melanopsin-expressing retinal ganglion cells (RGC / ipRGC) detect light and transduce neural signals.',
+      rht: '<strong>RHT (Retinohypothalamic tract):</strong> Direct photic pathway carrying light signals from the retina to SCN and IGL.',
+      igl: '<strong>IGL &amp; GHT:</strong> Intergeniculate leaflet (IGL) and geniculohypothalamic tract (GHT) integrate photic and non-photic cues.',
+      scn: '<strong>SCN (Suprachiasmatic nucleus):</strong> Master circadian pacemaker integrating photic (solid) and non-photic (dashed) inputs to regulate the pineal gland.',
+      pineal: '<strong>Pineal Gland:</strong> Secretes melatonin in darkness and is suppressed by evening light exposure.',
+      rn: '<strong>RN:</strong> Involved in non-photic pathways linked to arousal, acoustic/stress load, and circadian phase modulation.'
+    }
+  };
+
+  let currentLang = 'kk';
+  let activeNodeKey = 'scn';
+
+  function inspectNode(key) {
+    activeNodeKey = key;
+    const box = document.getElementById('nodeInspector');
+    const dict = nodeNotes[currentLang] || nodeNotes.kk;
+    box.innerHTML = dict[key] || dict.scn;
+  }
+
+  function setLang(lang, btn) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const labels = {
+      kk: {
+        nav_problem: 'Мәселе', nav_model: 'Модель', nav_sim: 'Симулятор', nav_res: 'Нәтижелер', nav_prac: '«ЭкоҰйқы» & 4Т',
+        badge: '«Дарын» ғылыми жобасы • 2026',
+        prob_kicker: '01 • Мәселе және ғылыми негіздеме',
+        prob_title: 'Урбанистік орта стрессорлары және нейробиологиялық жол',
+        prob_sub: 'Курсорды карточкаларға және схема элементтеріне апарыңыз — урбанистік факторлардың әсері ашылады.',
+        diag_title: '🧠 Нейробиологиялық дабыл жолы: жарық (Photic) және несветовой (Non-Photic) ықпал'
+      },
+      ru: {
+        nav_problem: 'Проблема', nav_model: 'Модель', nav_sim: 'Симулятор', nav_res: 'Результаты', nav_prac: '«ЭкоҰйқы» & 4Т',
+        badge: 'Научный проект «Дарын» • 2026',
+        prob_kicker: '01 • Проблема и научное обоснование',
+        prob_title: 'Стрессоры городской среды и нейробиологический путь',
+        prob_sub: 'Наведите курсор на карточки и узлы схемы — раскроется влияние стрессоров, PM2.5, лёгких и когниции.',
+        diag_title: '🧠 Нейробиологический путь: световой (Photic) и несветовой (Non-Photic) сигналы'
+      },
+      en: {
+        nav_problem: 'Problem', nav_model: 'Model', nav_sim: 'Simulator', nav_res: 'Results', nav_prac: 'EcoSleep & 4T',
+        badge: 'Daryn Science Project • 2026',
+        prob_kicker: '01 • Problem & Scientific Rationale',
+        prob_title: 'Urban Environment Stressors & Neurobiological Pathway',
+        prob_sub: 'Hover over cards and diagram nodes to inspect photic/non-photic pathways, PM2.5 vs hair/lungs, and cognition.',
+        diag_title: '🧠 Neurobiological Pathway: Photic and Non-Photic Inputs'
+      }
+    };
+
+    const pack = labels[lang] || labels.kk;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (pack[k]) el.textContent = pack[k];
+    });
+    inspectNode(activeNodeKey);
+  }
+
   // Simulator logic
   function updateSim() {
     const lux = parseInt(document.getElementById('luxRange').value, 10);
@@ -1192,3 +1695,5 @@
 </script>
 </body>
 </html>
+
+Когда закоммитишь этот код в index.html, дай знать — проверим, как всё отобразится на живой странице!
